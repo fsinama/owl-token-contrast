@@ -1,0 +1,31 @@
+/* Light theme, then the dark overrides. */
+:root {
+  --white: #ffffff;
+  --bg: var(--white);
+  --surface: #f4f4f1;
+  --ink: #1a1a1a;
+  --ink-muted: #8a8a8a; /* too light on purpose */
+  --accent: #b8860b;
+  --border: rgb(0 0 0 / 0.45);
+  --focus: oklch(55% 0.2 260);
+  --scrim: rgba(0, 0, 0, 0.5);
+  --font: "Inter; not a colour { }";
+}
+
+:root[data-theme='dark'],
+.theme-dark {
+  --bg: #121212;
+  --surface: #1e1e1e;
+  --ink: hsl(0 0% 93%);
+  --ink-muted: #9a9a9a;
+  --border: rgb(255 255 255 / 0.4);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #000;
+    --ink: #fff;
+  }
+}
+
+.card { color: var(--ink); --bg: red; }
